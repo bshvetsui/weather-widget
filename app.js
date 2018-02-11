@@ -1,3 +1,14 @@
 (function(){
-  console.log('weather script?');
+  var widgetState = {
+    city: '',
+    units: 'metric',
+    apiKey: '',
+    lastResponse: null
+  };
+
+  function init () {
+    console.log('widget starting??', widgetState);
+  }
+
+  init();
 })();
