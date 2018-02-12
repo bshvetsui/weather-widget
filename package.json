@@ -3,5 +3,8 @@
   "version": "0.0.1",
   "description": "trying to make weird weather widget",
   "scripts": {},
+  "dependencies": {
+    "axios": "0.18.0"
+  },
   "license": "MIT"
 }
