@@ -8,5 +8,13 @@ body {
   background: #fff;
   padding: 20px;
   border: 1px solid #ddd;
-  max-width: 400px;
+  max-width: 860px;
+}
+
+.app-card {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#weatherResult {
+  min-height: 120px;
 }
