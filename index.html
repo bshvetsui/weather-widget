@@ -8,9 +8,27 @@
 </head>
 <body>
   <div id="app" class="container mt-4">
-    <h1>Weather widget stub</h1>
-    <p>just filler for now</p>
-    <button type="button" class="btn btn-primary">no action</button>
+    <div class="row">
+      <div class="col-md-8 offset-md-2">
+        <div class="card app-card">
+          <div class="card-body">
+            <h1 class="h3 mb-3">Weather widget stub</h1>
+            <div class="form-group">
+              <label for="cityInput">City name</label>
+              <input id="cityInput" type="text" class="form-control" placeholder="Kyiv maybe">
+            </div>
+            <div class="form-group">
+              <label for="keyInput">API key</label>
+              <input id="keyInput" type="text" class="form-control" placeholder="put key">
+            </div>
+            <button id="loadBtn" class="btn btn-primary">Load weather</button>
+            <div id="weatherResult" class="mt-4">
+              <p class="text-muted">result shows here later</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script src="node_modules/jquery/dist/jquery.min.js"></script>
