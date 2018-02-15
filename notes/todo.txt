@@ -1,2 +1,3 @@
 - need some api
 - figure bootstrap??
+- show loader text maybe
