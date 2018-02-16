@@ -18,3 +18,12 @@ body {
 #weatherResult {
   min-height: 120px;
 }
+
+#resultList li {
+  padding: 4px 0;
+  border-bottom: 1px dashed #ececec;
+}
+
+.fake-alert {
+  border: 1px dashed #17a2b8;
+}
