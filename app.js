@@ -23,7 +23,24 @@
   function handleLoadClick() {
     widgetState.city = dom.cityInput.val();
     widgetState.apiKey = dom.keyInput.val();
-    dom.result.text('will fetch soon... ' + widgetState.city);
+    if (!widgetState.city || !widgetState.apiKey) {
+      dom.result.html('<div class="alert alert-warning">need city + key</div>');
+      return;
+    }
+    showLoading();
+    fetchWeather();
+  }
+
+  function showLoading() {
+    dom.result.html('<div class="alert alert-info">loading...</div>');
+  }
+
+  function fetchWeather() {
+    console.log('should call api', widgetState);
+  }
+
+  function renderResult(data) {
+    dom.result.html('<pre class="small">'+ JSON.stringify(data, null, 2) +'</pre>');
   }
 
   function init () {
