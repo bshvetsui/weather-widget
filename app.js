@@ -36,7 +36,29 @@
   }
 
   function fetchWeather() {
-    console.log('should call api', widgetState);
+    var params = {
+      q: widgetState.city,
+      appid: widgetState.apiKey,
+      units: widgetState.units
+    };
+
+    axios.get(widgetState.apiUrl, { params: params })
+      .then(handleSuccess)
+      .catch(handleError);
+  }
+
+  function handleSuccess(response) {
+    widgetState.lastResponse = response.data;
+    renderResult(response.data);
+  }
+
+  function handleError(err) {
+    console.log('api error', err);
+    var msg = 'could not load weather';
+    if (err && err.response && err.response.data && err.response.data.message) {
+      msg = err.response.data.message;
+    }
+    dom.result.html('<div class="alert alert-danger">'+ msg +'</div>');
   }
 
   function renderResult(data) {
