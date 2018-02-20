@@ -62,7 +62,68 @@
   }
 
   function renderResult(data) {
-    dom.result.html('<pre class="small">'+ JSON.stringify(data, null, 2) +'</pre>');
+    if (!data || !data.main) {
+      dom.result.html('<div class="alert alert-warning">no data back?</div>');
+      return;
+    }
+
+    var html = '';
+    html += '<div class="result-head">';
+    html += '<h2 class="h4">'+ escapeText(data.name || widgetState.city) +'</h2>';
+    if (data.weather && data.weather[0]) {
+      html += '<p class="text-muted">'+ escapeText(data.weather[0].description) +'</p>';
+    }
+    html += '</div>';
+    html += '<ul class="list-unstyled result-list">';
+    html += buildStatRow('Temperature', formatTemp(data.main.temp));
+    html += buildStatRow('Feels like', formatTemp(data.main.feels_like || data.main.temp));
+    html += buildStatRow('Humidity', addPercent(data.main.humidity));
+    html += buildStatRow('Pressure', addUnit(data.main.pressure, 'hPa'));
+    if (data.wind) {
+      html += buildStatRow('Wind', formatWind(data.wind.speed, data.wind.deg));
+    }
+    html += '</ul>';
+    dom.result.html(html);
+  }
+
+  function buildStatRow(label, value) {
+    return '<li><span class="stat-label">'+ label +'</span><strong>'+ value +'</strong></li>';
+  }
+
+  function formatTemp(val) {
+    if (typeof val !== 'number') {
+      return '--';
+    }
+    return val.toFixed(1) + ' °C';
+  }
+
+  function addPercent(val) {
+    if (typeof val !== 'number') {
+      return '--';
+    }
+    return val + '%';
+  }
+
+  function addUnit(val, unit) {
+    if (typeof val !== 'number') {
+      return '--';
+    }
+    return val + ' ' + unit;
+  }
+
+  function formatWind(speed, deg) {
+    var text = '--';
+    if (typeof speed === 'number') {
+      text = speed + ' m/s';
+    }
+    if (typeof deg === 'number') {
+      text += ' @ ' + deg + '°';
+    }
+    return text;
+  }
+
+  function escapeText(value) {
+    return $('<div>').text(value).html();
   }
 
   function init () {
