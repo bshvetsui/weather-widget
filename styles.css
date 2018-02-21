@@ -24,6 +24,29 @@ body {
   border-bottom: 1px dashed #ececec;
 }
 
+.result-list {
+  margin: 0;
+  padding: 0;
+}
+
+.result-list li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  padding: 8px 0;
+}
+
+.stat-label {
+  color: #6c757d;
+}
+
 .fake-alert {
   border: 1px dashed #17a2b8;
+}
+
+.result-head {
+  margin-bottom: 16px;
+}
+.result-head h2 {
+  margin-bottom: 4px;
 }
