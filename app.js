@@ -4,7 +4,8 @@
     units: 'metric',
     apiKey: '',
     lastResponse: null,
-    apiUrl: 'https://api.openweathermap.org/data/2.5/weather'
+    apiUrl: 'https://api.openweathermap.org/data/2.5/weather',
+    historyList: []
   };
 
   var dom = {};
@@ -14,6 +15,7 @@
     dom.keyInput = $('#keyInput');
     dom.loadBtn = $('#loadBtn');
     dom.result = $('#weatherResult');
+    dom.historyList = $('#historyList');
   }
 
   function bindEvents() {
@@ -50,6 +52,8 @@
   function handleSuccess(response) {
     widgetState.lastResponse = response.data;
     renderResult(response.data);
+    saveHistory(widgetState.city);
+    renderHistory();
   }
 
   function handleError(err) {
@@ -126,10 +130,32 @@
     return $('<div>').text(value).html();
   }
 
+  function saveHistory(city) {
+    var record = {
+      name: city,
+      date: new Date()
+    };
+    widgetState.historyList.unshift(record);
+    if (widgetState.historyList.length > 5) {
+      widgetState.historyList.pop();
+    }
+  }
+
+  function renderHistory() {
+    var items = widgetState.historyList.map(function(item) {
+      return '<li class="list-inline-item">'+ escapeText(item.name) +'</li>';
+    });
+    if (!items.length) {
+      items = ['<li class="list-inline-item text-muted">empty yet</li>'];
+    }
+    dom.historyList.html(items.join(''));
+  }
+
   function init () {
     cacheDom();
     bindEvents();
     dom.result.html('<p class="text-muted small">Type city first</p>');
+    renderHistory();
     console.log('widget starting??', widgetState);
   }
 
