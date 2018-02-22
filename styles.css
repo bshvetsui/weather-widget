@@ -50,3 +50,15 @@ body {
 .result-head h2 {
   margin-bottom: 4px;
 }
+
+#historyList {
+  min-height: 28px;
+  margin-bottom: 0;
+}
+
+#historyList .list-inline-item {
+  background: #f7f7f7;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-right: 6px;
+}
