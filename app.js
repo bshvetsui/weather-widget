@@ -20,6 +20,8 @@
 
   function bindEvents() {
     dom.loadBtn.on('click', handleLoadClick);
+    dom.cityInput.on('keypress', handleKeyPress);
+    dom.keyInput.on('keypress', handleKeyPress);
   }
 
   function handleLoadClick() {
@@ -31,6 +33,13 @@
     }
     showLoading();
     fetchWeather();
+  }
+
+  function handleKeyPress(evt) {
+    if (evt.which === 13) {
+      evt.preventDefault();
+      handleLoadClick();
+    }
   }
 
   function showLoading() {
