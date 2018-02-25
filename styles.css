@@ -43,6 +43,7 @@ body {
 
 .fake-alert {
   border: 1px dashed #17a2b8;
+  background: rgba(23, 162, 184, 0.08);
 }
 
 .result-head {
