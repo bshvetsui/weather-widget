@@ -1,6 +1,6 @@
 body {
   font-family: Arial, sans-serif;
-  background: #f1f1f1;
+  background: linear-gradient(180deg, #d9e3f0 0%, #f1f1f1 60%);
   margin: 20px;
 }
 
@@ -13,6 +13,7 @@ body {
 
 .app-card {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
 }
 
 #weatherResult {
@@ -42,6 +43,7 @@ body {
 
 .fake-alert {
   border: 1px dashed #17a2b8;
+  background: rgba(23, 162, 184, 0.08);
 }
 
 .result-head {
