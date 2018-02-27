@@ -14,12 +14,14 @@
     dom.cityInput = $('#cityInput');
     dom.keyInput = $('#keyInput');
     dom.loadBtn = $('#loadBtn');
+    dom.demoBtn = $('#demoBtn');
     dom.result = $('#weatherResult');
     dom.historyList = $('#historyList');
   }
 
   function bindEvents() {
     dom.loadBtn.on('click', handleLoadClick);
+    dom.demoBtn.on('click', handleDemoClick);
     dom.cityInput.on('keypress', handleKeyPress);
     dom.keyInput.on('keypress', handleKeyPress);
   }
@@ -158,6 +160,21 @@
       items = ['<li class="list-inline-item text-muted">empty yet</li>'];
     }
     dom.historyList.html(items.join(''));
+  }
+
+  function handleDemoClick(evt) {
+    evt.preventDefault();
+    showLoading();
+    $.getJSON('sample-data/demo-weather.json')
+      .done(function(data) {
+        widgetState.lastResponse = data;
+        renderResult(data);
+        saveHistory('demo:'+ (data.name || 'city'));
+        renderHistory();
+      })
+      .fail(function() {
+        dom.result.html('<div class="alert alert-danger">demo file missing</div>');
+      });
   }
 
   function init () {
