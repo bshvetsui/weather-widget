@@ -15,3 +15,17 @@ how to run when done (note for me):
 3. open index.html manual if lazy
 
 will need my own OpenWeather key and type it in the form every time.
+
+### usage idea
+
+1. type the key in the box (not stored anywhere)
+2. put city like kyiv or london
+3. press big blue button
+4. if lazy press demo button and it loads sample json
+
+### dependencies (locked old ones)
+
+- axios 0.18.0
+- bootstrap 4.1.1
+- jquery 3.3.1
+- popper.js 1.14.3
