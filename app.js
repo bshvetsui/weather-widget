@@ -180,6 +180,8 @@
   function init () {
     cacheDom();
     bindEvents();
+    dom.cityInput.val('Kyiv');
+    dom.keyInput.val('');
     dom.result.html('<p class="text-muted small">Type city first</p>');
     renderHistory();
     console.log('widget starting??', widgetState);
