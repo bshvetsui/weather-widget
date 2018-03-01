@@ -1,0 +1,2 @@
+- axios errors show weird english
+- history does not survive refresh
