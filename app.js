@@ -17,6 +17,7 @@
     dom.demoBtn = $('#demoBtn');
     dom.result = $('#weatherResult');
     dom.historyList = $('#historyList');
+    dom.lastUpdate = $('#lastUpdate');
   }
 
   function bindEvents() {
@@ -46,6 +47,7 @@
 
   function showLoading() {
     dom.result.html('<div class="alert alert-info">loading...</div>');
+    setUpdatedText('waiting for response...');
   }
 
   function fetchWeather() {
@@ -65,6 +67,7 @@
     renderResult(response.data);
     saveHistory(widgetState.city);
     renderHistory();
+    setUpdatedText('Updated at ' + new Date().toLocaleTimeString());
   }
 
   function handleError(err) {
@@ -74,6 +77,7 @@
       msg = err.response.data.message;
     }
     dom.result.html('<div class="alert alert-danger">'+ msg +'</div>');
+    setUpdatedText('No data');
   }
 
   function renderResult(data) {
@@ -171,10 +175,16 @@
         renderResult(data);
         saveHistory('demo:'+ (data.name || 'city'));
         renderHistory();
+        setUpdatedText('Demo loaded at ' + new Date().toLocaleTimeString());
       })
       .fail(function() {
         dom.result.html('<div class="alert alert-danger">demo file missing</div>');
+        setUpdatedText('Demo failed');
       });
+  }
+
+  function setUpdatedText(text) {
+    dom.lastUpdate.text(text || '');
   }
 
   function init () {
