@@ -23,9 +23,17 @@ will need my own OpenWeather key and type it in the form every time.
 3. press big blue button
 4. if lazy press demo button and it loads sample json
 
+demo button just grabs `sample-data/demo-weather.json` with jquery so it works offline.
+idea was to have something to click when api limit dies.
+
 ### dependencies (locked old ones)
 
 - axios 0.18.0
 - bootstrap 4.1.1
 - jquery 3.3.1
 - popper.js 1.14.3
+
+### random notes
+
+- timeline pretend to be around May-June 2018 cause i liked that weather.
+- leaving vulnerabilities because i need those old packages for vibe.
