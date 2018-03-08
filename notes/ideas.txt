@@ -1,2 +1,3 @@
 cities?? maybe kyiv, lviv, odessa
 maybe show celsius only
+maybe add icons if there is time but not sure how
