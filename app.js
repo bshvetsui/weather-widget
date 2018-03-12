@@ -5,7 +5,8 @@
     apiKey: '',
     lastResponse: null,
     apiUrl: 'https://api.openweathermap.org/data/2.5/weather',
-    historyList: []
+    historyList: [],
+    isBusy: false
   };
 
   var dom = {};
@@ -28,6 +29,9 @@
   }
 
   function handleLoadClick() {
+    if (widgetState.isBusy) {
+      return;
+    }
     widgetState.city = dom.cityInput.val();
     widgetState.apiKey = dom.keyInput.val();
     if (!widgetState.city || !widgetState.apiKey) {
@@ -48,6 +52,7 @@
   function showLoading() {
     dom.result.html('<div class="alert alert-info">loading...</div>');
     setUpdatedText('waiting for response...');
+    setBusy(true);
   }
 
   function fetchWeather() {
@@ -68,6 +73,7 @@
     saveHistory(widgetState.city);
     renderHistory();
     setUpdatedText('Updated at ' + new Date().toLocaleTimeString());
+    setBusy(false);
   }
 
   function handleError(err) {
@@ -78,6 +84,7 @@
     }
     dom.result.html('<div class="alert alert-danger">'+ msg +'</div>');
     setUpdatedText('No data');
+    setBusy(false);
   }
 
   function renderResult(data) {
@@ -168,6 +175,9 @@
 
   function handleDemoClick(evt) {
     evt.preventDefault();
+    if (widgetState.isBusy) {
+      return;
+    }
     showLoading();
     $.getJSON('sample-data/demo-weather.json')
       .done(function(data) {
@@ -176,15 +186,23 @@
         saveHistory('demo:'+ (data.name || 'city'));
         renderHistory();
         setUpdatedText('Demo loaded at ' + new Date().toLocaleTimeString());
+        setBusy(false);
       })
       .fail(function() {
         dom.result.html('<div class="alert alert-danger">demo file missing</div>');
         setUpdatedText('Demo failed');
+        setBusy(false);
       });
   }
 
   function setUpdatedText(text) {
     dom.lastUpdate.text(text || '');
+  }
+
+  function setBusy(flag) {
+    widgetState.isBusy = !!flag;
+    dom.loadBtn.prop('disabled', widgetState.isBusy);
+    dom.demoBtn.prop('disabled', widgetState.isBusy);
   }
 
   function init () {
