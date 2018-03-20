@@ -211,6 +211,10 @@
     if (data.coord) {
       html += buildStatRow('Coordinates', formatCoords(data.coord));
     }
+    if (data.sys) {
+      html += buildStatRow('Sunrise', formatSunTime(data.sys.sunrise, data.timezone));
+      html += buildStatRow('Sunset', formatSunTime(data.sys.sunset, data.timezone));
+    }
     html += '</ul>';
     dom.result.html(html);
   }
@@ -286,6 +290,31 @@
       return lat + ', ' + lon;
     }
     return lat || lon || '--';
+  }
+
+  function formatSunTime(timestamp, timezoneOffset) {
+    if (typeof timestamp !== 'number') {
+      return '--';
+    }
+    var offset = typeof timezoneOffset === 'number' ? timezoneOffset : 0;
+    var date = new Date((timestamp + offset) * 1000);
+    var hours = String(date.getUTCHours()).padStart(2, '0');
+    var minutes = String(date.getUTCMinutes()).padStart(2, '0');
+    var timeString = hours + ':' + minutes;
+    var tz = formatTimezoneOffset(timezoneOffset);
+    return tz ? timeString + ' ' + tz : timeString;
+  }
+
+  function formatTimezoneOffset(offsetSeconds) {
+    if (typeof offsetSeconds !== 'number') {
+      return '';
+    }
+    var offsetMinutes = offsetSeconds / 60;
+    var sign = offsetMinutes >= 0 ? '+' : '-';
+    var absolute = Math.abs(offsetMinutes);
+    var hours = String(Math.floor(absolute / 60)).padStart(2, '0');
+    var minutes = String(Math.floor(absolute % 60)).padStart(2, '0');
+    return 'UTC' + sign + hours + ':' + minutes;
   }
 
   function escapeText(value) {
