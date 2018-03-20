@@ -18,6 +18,14 @@
               <input id="cityInput" type="text" class="form-control" placeholder="Kyiv maybe" autofocus>
               <div class="invalid-feedback">City is required.</div>
               <small class="form-text text-muted">Examples: Kyiv, London, Krakow. Latin letters only.</small>
+              <div id="quickCityList" class="quick-city-list mt-2">
+                <span class="small text-muted mr-2">Quick fill:</span>
+                <button type="button" class="btn btn-sm btn-outline-secondary quick-city-btn" data-city="Kyiv">Kyiv</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary quick-city-btn" data-city="London">London</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary quick-city-btn" data-city="Krakow">Krakow</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary quick-city-btn" data-city="Reykjavik">Reykjavik</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary quick-city-btn" data-city="Tokyo">Tokyo</button>
+              </div>
             </div>
             <div class="form-group">
               <label for="keyInput">API key</label>

@@ -19,6 +19,7 @@
     dom.result = $('#weatherResult');
     dom.historyList = $('#historyList');
     dom.lastUpdate = $('#lastUpdate');
+    dom.quickCityList = $('#quickCityList');
   }
 
   function bindEvents() {
@@ -28,6 +29,7 @@
     dom.keyInput.on('keypress', handleKeyPress);
     dom.cityInput.on('input', handleInputChange);
     dom.keyInput.on('input', handleInputChange);
+    dom.quickCityList.on('click', '.quick-city-btn', handleQuickCityClick);
   }
 
   function handleLoadClick() {
@@ -55,6 +57,22 @@
     if (value && input.hasClass('is-invalid')) {
       input.removeClass('is-invalid');
     }
+  }
+
+  function handleQuickCityClick(evt) {
+    evt.preventDefault();
+    if (widgetState.isBusy) {
+      return;
+    }
+    var button = $(evt.currentTarget);
+    var city = button.data('city');
+    if (!city) {
+      return;
+    }
+    dom.cityInput.val(city);
+    dom.cityInput.removeClass('is-invalid');
+    widgetState.city = city;
+    dom.cityInput.trigger('focus');
   }
 
   function showLoading() {
