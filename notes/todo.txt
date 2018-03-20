@@ -1,3 +1,9 @@
 - need some api
 - figure bootstrap??
 - show loader text maybe
+- remember to write blog post by end of march
+- add unit toggle + icon render
+- persist last city (no api key!)
+- make history chips clickable
+- show fallback when network explodes
+- sketch status bar for request timing
