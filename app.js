@@ -32,10 +32,8 @@
     if (widgetState.isBusy) {
       return;
     }
-    widgetState.city = dom.cityInput.val();
-    widgetState.apiKey = dom.keyInput.val();
-    if (!widgetState.city || !widgetState.apiKey) {
-      dom.result.html('<div class="alert alert-warning">need city + key</div>');
+    pullFormValues();
+    if (!validateForm()) {
       return;
     }
     showLoading();
@@ -53,6 +51,28 @@
     dom.result.html('<div class="alert alert-info">loading...</div>');
     setUpdatedText('waiting for response...');
     setBusy(true);
+  }
+
+  function pullFormValues() {
+    widgetState.city = (dom.cityInput.val() || '').trim();
+    widgetState.apiKey = (dom.keyInput.val() || '').trim();
+  }
+
+  function validateForm() {
+    var missing = [];
+    if (!widgetState.city) {
+      missing.push('city name');
+    }
+    if (!widgetState.apiKey) {
+      missing.push('API key');
+    }
+    if (missing.length) {
+      var msg = 'need ' + missing.join(' and ');
+      dom.result.html('<div class="alert alert-warning">'+ msg +'</div>');
+      setUpdatedText('waiting for required fields');
+      return false;
+    }
+    return true;
   }
 
   function fetchWeather() {
