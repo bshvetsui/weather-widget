@@ -37,3 +37,4 @@ idea was to have something to click when api limit dies.
 
 - timeline pretend to be around May-June 2018 cause i liked that weather.
 - leaving vulnerabilities because i need those old packages for vibe.
+- buttons disable while waiting cause i double clicked a lot.
