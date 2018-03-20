@@ -88,6 +88,10 @@ body {
   margin-bottom: 0;
 }
 
+#clearHistoryBtn {
+  font-size: 0.85rem;
+}
+
 #historyList .list-inline-item {
   background: #f7f7f7;
   padding: 2px 8px;

@@ -24,6 +24,7 @@
     dom.quickCityList = $('#quickCityList');
     dom.statusBar = $('#statusBar');
     dom.unitToggle = $('#unitToggle');
+    dom.clearHistoryBtn = $('#clearHistoryBtn');
   }
 
   function bindEvents() {
@@ -36,6 +37,7 @@
     dom.quickCityList.on('click', '.quick-city-btn', handleQuickCityClick);
     dom.unitToggle.on('click', '.unit-btn', handleUnitToggle);
     dom.historyList.on('click', '.history-btn', handleHistoryClick);
+    dom.clearHistoryBtn.on('click', handleClearHistory);
   }
 
   function handleLoadClick() {
@@ -126,6 +128,17 @@
     } else if (city) {
       setStatus('Loaded ' + city + ' from history. Add API key to fetch.');
     }
+  }
+
+  function handleClearHistory(evt) {
+    evt.preventDefault();
+    if (!widgetState.historyList.length) {
+      setStatus('History already empty.');
+      return;
+    }
+    widgetState.historyList = [];
+    renderHistory();
+    setStatus('History cleared.');
   }
 
   function showLoading() {
