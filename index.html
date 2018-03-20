@@ -33,6 +33,14 @@
               <div class="invalid-feedback">API key stays local but still required.</div>
               <small class="form-text text-muted">Personal OpenWeather key. Typed every time, never stored.</small>
             </div>
+            <div class="form-group">
+              <label class="d-block">Units</label>
+              <div id="unitToggle" class="btn-group btn-group-sm" role="group">
+                <button type="button" class="btn btn-outline-secondary unit-btn active" data-unit="metric">°C</button>
+                <button type="button" class="btn btn-outline-secondary unit-btn" data-unit="imperial">°F</button>
+              </div>
+              <small class="form-text text-muted">Switching units will refetch the next request with the chosen scale.</small>
+            </div>
             <button id="loadBtn" class="btn btn-primary">Load weather</button>
             <button id="demoBtn" class="btn btn-link">Use demo file</button>
             <div id="weatherResult" class="mt-4">

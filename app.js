@@ -22,6 +22,7 @@
     dom.lastUpdate = $('#lastUpdate');
     dom.quickCityList = $('#quickCityList');
     dom.statusBar = $('#statusBar');
+    dom.unitToggle = $('#unitToggle');
   }
 
   function bindEvents() {
@@ -32,6 +33,7 @@
     dom.cityInput.on('input', handleInputChange);
     dom.keyInput.on('input', handleInputChange);
     dom.quickCityList.on('click', '.quick-city-btn', handleQuickCityClick);
+    dom.unitToggle.on('click', '.unit-btn', handleUnitToggle);
   }
 
   function handleLoadClick() {
@@ -75,6 +77,26 @@
     dom.cityInput.removeClass('is-invalid');
     widgetState.city = city;
     dom.cityInput.trigger('focus');
+  }
+
+  function handleUnitToggle(evt) {
+    evt.preventDefault();
+    var button = $(evt.currentTarget);
+    var unit = button.data('unit');
+    if (!unit || unit === widgetState.units) {
+      return;
+    }
+    widgetState.units = unit;
+    syncUnitButtons();
+    var label = formatUnitLabel(unit);
+    var cityReady = (dom.cityInput.val() || '').trim();
+    var keyReady = (dom.keyInput.val() || '').trim();
+    if (!widgetState.isBusy && cityReady && keyReady) {
+      setStatus('Units switched to ' + label + '. Refreshing weather...');
+      handleLoadClick();
+    } else {
+      setStatus('Units switched to ' + label + '. Ready for next request.');
+    }
   }
 
   function showLoading() {
@@ -192,7 +214,7 @@
     if (typeof val !== 'number') {
       return '--';
     }
-    return val.toFixed(1) + ' °C';
+    return val.toFixed(1) + ' ' + getTempSuffix();
   }
 
   function addPercent(val) {
@@ -215,7 +237,7 @@
       text = speed + ' m/s';
     }
     if (typeof deg === 'number') {
-      text += ' @ ' + deg + '°';
+      text += ' @ ' + deg + '\u00B0';
     }
     return text;
   }
@@ -298,9 +320,26 @@
     setStatus(text + suffix);
   }
 
+  function getTempSuffix() {
+    return widgetState.units === 'imperial' ? '\u00B0F' : '\u00B0C';
+  }
+
+  function formatUnitLabel(unit) {
+    return unit === 'imperial' ? 'Fahrenheit' : 'Celsius';
+  }
+
+  function syncUnitButtons() {
+    dom.unitToggle.find('.unit-btn').each(function() {
+      var btn = $(this);
+      var isActive = btn.data('unit') === widgetState.units;
+      btn.toggleClass('active', isActive);
+    });
+  }
+
   function init () {
     cacheDom();
     bindEvents();
+    syncUnitButtons();
     dom.cityInput.val('Kyiv');
     dom.cityInput.trigger('focus');
     dom.keyInput.val('');
@@ -312,3 +351,4 @@
 
   $(init);
 })();
+
