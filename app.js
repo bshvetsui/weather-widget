@@ -9,6 +9,7 @@
     isBusy: false,
     requestStartedAt: null
   };
+  var PREFS_KEY = 'ww:prefs:v1';
 
   var dom = {};
 
@@ -164,6 +165,7 @@
     renderResult(response.data);
     saveHistory(widgetState.city);
     renderHistory();
+    savePreferences(widgetState.city);
     setUpdatedText('Updated at ' + new Date().toLocaleTimeString());
     setStatusWithDuration('Weather loaded successfully');
     setBusy(false);
@@ -411,11 +413,54 @@
     });
   }
 
+  function savePreferences(cityValue) {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return;
+    }
+    var payload = {
+      city: cityValue || widgetState.city || '',
+      units: widgetState.units
+    };
+    try {
+      window.localStorage.setItem(PREFS_KEY, JSON.stringify(payload));
+    } catch (err) {
+      console.log('prefs save failed', err);
+    }
+  }
+
+  function loadPreferences() {
+    if (typeof window === 'undefined' || !window.localStorage) {
+      return;
+    }
+    try {
+      var raw = window.localStorage.getItem(PREFS_KEY);
+      if (!raw) {
+        return;
+      }
+      var data = JSON.parse(raw);
+      if (data.units && (data.units === 'metric' || data.units === 'imperial')) {
+        widgetState.units = data.units;
+      }
+      if (data.city) {
+        dom.cityInput.val(data.city);
+        widgetState.city = data.city;
+      }
+    } catch (err) {
+      console.log('prefs load failed', err);
+    }
+  }
+
   function init () {
     cacheDom();
     bindEvents();
+    loadPreferences();
     syncUnitButtons();
-    dom.cityInput.val('Kyiv');
+    if (!dom.cityInput.val()) {
+      dom.cityInput.val('Kyiv');
+      widgetState.city = 'Kyiv';
+    } else {
+      widgetState.city = dom.cityInput.val();
+    }
     dom.cityInput.trigger('focus');
     dom.keyInput.val('');
     dom.result.html('<p class="text-muted small">Type city first</p>');
