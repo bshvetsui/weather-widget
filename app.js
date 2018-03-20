@@ -6,7 +6,8 @@
     lastResponse: null,
     apiUrl: 'https://api.openweathermap.org/data/2.5/weather',
     historyList: [],
-    isBusy: false
+    isBusy: false,
+    requestStartedAt: null
   };
 
   var dom = {};
@@ -77,6 +78,7 @@
   }
 
   function showLoading() {
+    startRequestTimer();
     dom.result.html('<div class="alert alert-info">loading...</div>');
     setUpdatedText('waiting for response...');
     setStatus('Requesting weather for ' + (widgetState.city || 'city') + '...');
@@ -141,7 +143,7 @@
     saveHistory(widgetState.city);
     renderHistory();
     setUpdatedText('Updated at ' + new Date().toLocaleTimeString());
-    setStatus('Weather loaded successfully.');
+    setStatusWithDuration('Weather loaded successfully');
     setBusy(false);
   }
 
@@ -153,7 +155,7 @@
     }
     dom.result.html('<div class="alert alert-danger">'+ msg +'</div>');
     setUpdatedText('No data');
-    setStatus('Error: ' + msg);
+    setStatusWithDuration('Error: ' + msg);
     setBusy(false);
   }
 
@@ -257,13 +259,13 @@
         saveHistory('demo:'+ (data.name || 'city'));
         renderHistory();
         setUpdatedText('Demo loaded at ' + new Date().toLocaleTimeString());
-        setStatus('Demo data displayed.');
+        setStatusWithDuration('Demo data displayed');
         setBusy(false);
       })
       .fail(function() {
         dom.result.html('<div class="alert alert-danger">demo file missing</div>');
         setUpdatedText('Demo failed');
-        setStatus('Demo request failed');
+        setStatusWithDuration('Demo request failed');
         setBusy(false);
       });
   }
@@ -280,6 +282,20 @@
 
   function setStatus(text) {
     dom.statusBar.text(text || '');
+  }
+
+  function startRequestTimer() {
+    widgetState.requestStartedAt = Date.now();
+  }
+
+  function setStatusWithDuration(text) {
+    var suffix = '';
+    if (widgetState.requestStartedAt) {
+      var ms = Date.now() - widgetState.requestStartedAt;
+      suffix = ' (' + (ms / 1000).toFixed(1) + 's)';
+      widgetState.requestStartedAt = null;
+    }
+    setStatus(text + suffix);
   }
 
   function init () {
