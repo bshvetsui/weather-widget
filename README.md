@@ -1,40 +1,11 @@
-Weather Widget (May-June 2018 vibe)
+Weather Widget Notes (Spring 2018)
 ==================================
 
-trying to make tiny weather widget like in old days.
-not sure yet what tools but maybe jquery cause i used it before.
-
-todo later:
-- weather api call (maybe openweather)
-- show degree sign
-- type city quick
-
-how to run when done (note for me):
-1. npm install
-2. maybe use lite server? not set yet
-3. open index.html manual if lazy
-
-will need my own OpenWeather key and type it in the form every time.
-
-### usage idea
-
-1. type the key in the box (not stored anywhere)
-2. put city like kyiv or london
-3. press big blue button
-4. if lazy press demo button and it loads sample json
-
-demo button just grabs `sample-data/demo-weather.json` with jquery so it works offline.
-idea was to have something to click when api limit dies.
-
-### dependencies (locked old ones)
-
-- axios 0.18.0
-- bootstrap 4.1.1
-- jquery 3.3.1
-- popper.js 1.14.3
-
-### random notes
-
-- timeline pretend to be around May-June 2018 cause i liked that weather.
-- leaving vulnerabilities because i need those old packages for vibe.
-- buttons disable while waiting cause i double clicked a lot.
+1. Building a minimalist weather widget strictly for the nostalgic old-school vibe: lean markup, jQuery for the requests, and just enough Bootstrap to keep the buttons tidy.
+2. Keeping a personal todo list so the focus stays sharp: wire up the OpenWeather API call, print the degree symbol without hacks, and shave friction off the city input.
+3. Documenting the after-hours boot sequence: run `npm install`, optionally plug in lite-server (still not configured), or simply double-click `index.html` when being lazy.
+4. Reminding future-me about the API key: use a personal OpenWeather key, type it into the form each time, and do not persist it anywhere.
+5. Capturing the intended flow: enter the key, pick a city name (Kyiv or London are good smoke tests), click the big blue button, or fall back to demo-mode while offline.
+6. Explaining the demo button: it fetches `sample-data/demo-weather.json` via jQuery and renders it offline so there is something to poke when the API quota collapses.
+7. Listing the frozen dependency versions to preserve the feeling: axios 0.18.0, bootstrap 4.1.1, jquery 3.3.1, popper.js 1.14.3.
+8. Noting the UX quirks worth keeping: buttons stay disabled while waiting to avoid duplicate requests, and the retro library stack remains on purpose because that’s how the character of the app comes through.
