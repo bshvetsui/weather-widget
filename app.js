@@ -26,6 +26,8 @@
     dom.demoBtn.on('click', handleDemoClick);
     dom.cityInput.on('keypress', handleKeyPress);
     dom.keyInput.on('keypress', handleKeyPress);
+    dom.cityInput.on('input', handleInputChange);
+    dom.keyInput.on('input', handleInputChange);
   }
 
   function handleLoadClick() {
@@ -47,6 +49,14 @@
     }
   }
 
+  function handleInputChange(evt) {
+    var input = $(evt.currentTarget);
+    var value = (input.val() || '').trim();
+    if (value && input.hasClass('is-invalid')) {
+      input.removeClass('is-invalid');
+    }
+  }
+
   function showLoading() {
     dom.result.html('<div class="alert alert-info">loading...</div>');
     setUpdatedText('waiting for response...');
@@ -54,18 +64,22 @@
   }
 
   function pullFormValues() {
-    widgetState.city = (dom.cityInput.val() || '').trim();
-    widgetState.apiKey = (dom.keyInput.val() || '').trim();
+    widgetState.city = normalizeInput(dom.cityInput);
+    widgetState.apiKey = normalizeInput(dom.keyInput);
   }
 
   function validateForm() {
     var missing = [];
-    if (!widgetState.city) {
+    var hasCity = !!widgetState.city;
+    var hasKey = !!widgetState.apiKey;
+    if (!hasCity) {
       missing.push('city name');
     }
-    if (!widgetState.apiKey) {
+    if (!hasKey) {
       missing.push('API key');
     }
+    setInputValidity(dom.cityInput, hasCity);
+    setInputValidity(dom.keyInput, hasKey);
     if (missing.length) {
       var msg = 'need ' + missing.join(' and ');
       dom.result.html('<div class="alert alert-warning">'+ msg +'</div>');
@@ -73,6 +87,19 @@
       return false;
     }
     return true;
+  }
+
+  function normalizeInput(input) {
+    var rawValue = input.val() || '';
+    var trimmedValue = rawValue.trim();
+    if (trimmedValue !== rawValue) {
+      input.val(trimmedValue);
+    }
+    return trimmedValue;
+  }
+
+  function setInputValidity(input, isValid) {
+    input.toggleClass('is-invalid', !isValid);
   }
 
   function fetchWeather() {
@@ -229,6 +256,7 @@
     cacheDom();
     bindEvents();
     dom.cityInput.val('Kyiv');
+    dom.cityInput.trigger('focus');
     dom.keyInput.val('');
     dom.result.html('<p class="text-muted small">Type city first</p>');
     renderHistory();
