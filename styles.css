@@ -53,6 +53,21 @@ body {
   margin-bottom: 4px;
 }
 
+.quick-city-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.quick-city-list .quick-city-btn {
+  margin-right: 6px;
+  margin-bottom: 6px;
+}
+
+.quick-city-list .quick-city-btn:last-child {
+  margin-right: 0;
+}
+
 #historyList {
   min-height: 28px;
   margin-bottom: 0;
