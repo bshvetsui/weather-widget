@@ -35,6 +35,7 @@
     dom.keyInput.on('input', handleInputChange);
     dom.quickCityList.on('click', '.quick-city-btn', handleQuickCityClick);
     dom.unitToggle.on('click', '.unit-btn', handleUnitToggle);
+    dom.historyList.on('click', '.history-btn', handleHistoryClick);
   }
 
   function handleLoadClick() {
@@ -97,6 +98,33 @@
       handleLoadClick();
     } else {
       setStatus('Units switched to ' + label + '. Ready for next request.');
+    }
+  }
+
+  function handleHistoryClick(evt) {
+    evt.preventDefault();
+    if (widgetState.isBusy) {
+      return;
+    }
+    var button = $(evt.currentTarget);
+    var city = button.data('city');
+    var unit = button.data('unit');
+    if (city) {
+      dom.cityInput.val(city);
+      dom.cityInput.removeClass('is-invalid');
+      widgetState.city = city;
+    }
+    if (unit && (unit === 'metric' || unit === 'imperial') && unit !== widgetState.units) {
+      widgetState.units = unit;
+      syncUnitButtons();
+    }
+    dom.cityInput.trigger('focus');
+    var keyReady = (dom.keyInput.val() || '').trim();
+    if (city && keyReady) {
+      setStatus('Reloading ' + city + ' from history...');
+      handleLoadClick();
+    } else if (city) {
+      setStatus('Loaded ' + city + ' from history. Add API key to fetch.');
     }
   }
 
@@ -323,10 +351,16 @@
     return $('<div>').text(value).html();
   }
 
-  function saveHistory(city) {
+  function escapeAttr(value) {
+    return escapeText(value).replace(/"/g, '&quot;');
+  }
+
+  function saveHistory(city, options) {
     var record = {
       name: city,
-      date: new Date()
+      date: new Date(),
+      unit: widgetState.units,
+      isDemo: options && options.isDemo
     };
     widgetState.historyList.unshift(record);
     if (widgetState.historyList.length > 5) {
@@ -336,7 +370,10 @@
 
   function renderHistory() {
     var items = widgetState.historyList.map(function(item) {
-      return '<li class="list-inline-item">'+ escapeText(item.name) +'</li>';
+      if (item.isDemo || /^demo:/i.test(item.name)) {
+        return '<li class="list-inline-item"><span class="badge badge-light history-pill history-pill-demo">'+ escapeText(item.name) +'</span></li>';
+      }
+      return '<li class="list-inline-item"><button type="button" class="btn btn-sm btn-outline-secondary history-btn" data-city="'+ escapeAttr(item.name) +'" data-unit="'+ escapeAttr(item.unit || 'metric') +'">'+ escapeText(item.name) +'</button></li>';
     });
     if (!items.length) {
       items = ['<li class="list-inline-item text-muted">empty yet</li>'];
@@ -355,7 +392,7 @@
       .done(function(data) {
         widgetState.lastResponse = data;
         renderResult(data);
-        saveHistory('demo:'+ (data.name || 'city'));
+        saveHistory('demo:'+ (data.name || 'city'), { isDemo: true });
         renderHistory();
         setUpdatedText('Demo loaded at ' + new Date().toLocaleTimeString());
         setStatusWithDuration('Demo data displayed');
