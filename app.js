@@ -199,8 +199,17 @@
     html += buildStatRow('Feels like', formatTemp(data.main.feels_like || data.main.temp));
     html += buildStatRow('Humidity', addPercent(data.main.humidity));
     html += buildStatRow('Pressure', addUnit(data.main.pressure, 'hPa'));
+    if (typeof data.main.temp_min === 'number' || typeof data.main.temp_max === 'number') {
+      html += buildStatRow('Min / Max', formatMinMax(data.main.temp_min, data.main.temp_max));
+    }
     if (data.wind) {
       html += buildStatRow('Wind', formatWind(data.wind.speed, data.wind.deg));
+    }
+    if (typeof data.visibility === 'number') {
+      html += buildStatRow('Visibility', formatVisibility(data.visibility));
+    }
+    if (data.coord) {
+      html += buildStatRow('Coordinates', formatCoords(data.coord));
     }
     html += '</ul>';
     dom.result.html(html);
@@ -215,6 +224,20 @@
       return '--';
     }
     return val.toFixed(1) + ' ' + getTempSuffix();
+  }
+
+  function formatMinMax(min, max) {
+    var parts = [];
+    if (typeof min === 'number') {
+      parts.push(formatTemp(min));
+    }
+    if (typeof max === 'number') {
+      parts.push(formatTemp(max));
+    }
+    if (!parts.length) {
+      return '--';
+    }
+    return parts.join(' / ');
   }
 
   function addPercent(val) {
@@ -240,6 +263,29 @@
       text += ' @ ' + deg + '\u00B0';
     }
     return text;
+  }
+
+  function formatVisibility(value) {
+    if (typeof value !== 'number') {
+      return '--';
+    }
+    if (value >= 1000) {
+      var km = value / 1000;
+      return km.toFixed(1) + ' km';
+    }
+    return value + ' m';
+  }
+
+  function formatCoords(coord) {
+    if (!coord) {
+      return '--';
+    }
+    var lat = typeof coord.lat === 'number' ? coord.lat.toFixed(2) + '\u00B0' : null;
+    var lon = typeof coord.lon === 'number' ? coord.lon.toFixed(2) + '\u00B0' : null;
+    if (lat && lon) {
+      return lat + ', ' + lon;
+    }
+    return lat || lon || '--';
   }
 
   function escapeText(value) {
