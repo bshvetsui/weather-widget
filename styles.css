@@ -68,6 +68,12 @@ body {
   margin-right: 0;
 }
 
+.status-bar {
+  border-top: 1px dashed #dee2e6;
+  padding-top: 8px;
+  min-height: 20px;
+}
+
 #historyList {
   min-height: 28px;
   margin-bottom: 0;

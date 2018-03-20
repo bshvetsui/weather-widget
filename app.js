@@ -20,6 +20,7 @@
     dom.historyList = $('#historyList');
     dom.lastUpdate = $('#lastUpdate');
     dom.quickCityList = $('#quickCityList');
+    dom.statusBar = $('#statusBar');
   }
 
   function bindEvents() {
@@ -78,6 +79,7 @@
   function showLoading() {
     dom.result.html('<div class="alert alert-info">loading...</div>');
     setUpdatedText('waiting for response...');
+    setStatus('Requesting weather for ' + (widgetState.city || 'city') + '...');
     setBusy(true);
   }
 
@@ -102,6 +104,7 @@
       var msg = 'need ' + missing.join(' and ');
       dom.result.html('<div class="alert alert-warning">'+ msg +'</div>');
       setUpdatedText('waiting for required fields');
+      setStatus('Missing: ' + missing.join(', '));
       return false;
     }
     return true;
@@ -138,6 +141,7 @@
     saveHistory(widgetState.city);
     renderHistory();
     setUpdatedText('Updated at ' + new Date().toLocaleTimeString());
+    setStatus('Weather loaded successfully.');
     setBusy(false);
   }
 
@@ -149,6 +153,7 @@
     }
     dom.result.html('<div class="alert alert-danger">'+ msg +'</div>');
     setUpdatedText('No data');
+    setStatus('Error: ' + msg);
     setBusy(false);
   }
 
@@ -244,6 +249,7 @@
       return;
     }
     showLoading();
+    setStatus('Loading demo data...');
     $.getJSON('sample-data/demo-weather.json')
       .done(function(data) {
         widgetState.lastResponse = data;
@@ -251,11 +257,13 @@
         saveHistory('demo:'+ (data.name || 'city'));
         renderHistory();
         setUpdatedText('Demo loaded at ' + new Date().toLocaleTimeString());
+        setStatus('Demo data displayed.');
         setBusy(false);
       })
       .fail(function() {
         dom.result.html('<div class="alert alert-danger">demo file missing</div>');
         setUpdatedText('Demo failed');
+        setStatus('Demo request failed');
         setBusy(false);
       });
   }
@@ -270,6 +278,10 @@
     dom.demoBtn.prop('disabled', widgetState.isBusy);
   }
 
+  function setStatus(text) {
+    dom.statusBar.text(text || '');
+  }
+
   function init () {
     cacheDom();
     bindEvents();
@@ -277,6 +289,7 @@
     dom.cityInput.trigger('focus');
     dom.keyInput.val('');
     dom.result.html('<p class="text-muted small">Type city first</p>');
+    setStatus('Idle. Waiting for input.');
     renderHistory();
     console.log('widget starting??', widgetState);
   }
